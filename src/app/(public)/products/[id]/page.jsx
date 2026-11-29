@@ -418,7 +418,7 @@ export default function ProductDetailsPage() {
                       Warranty
                     </p>
                     <p className="text-xs text-gray-500">
-                      {product.warranty} Months Official Warranty
+                      {product.warranty} Warranty
                     </p>
                   </div>
                 </div>
