@@ -13,6 +13,10 @@ const poppins = Poppins({
 export const metadata = {
   title: "UniTech",
   description: "Your Campus Tech Store",
+
+  verification: {
+    google: "e7vG_FNnly4oY7aGb62mq70stwo0iv_xFg2859X_rps",
+  },
 };
 
 export default function RootLayout({ children }) {
