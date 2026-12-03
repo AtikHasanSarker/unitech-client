@@ -9,12 +9,15 @@ import WhyChooseUs from '@/components/homepage/WhyChooseUs';
 import React from 'react';
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata({
-  title: "Mobile Accessories for Everyday Tech",
-  description:
-    "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
-  path: "/",
-});
+export const metadata = {
+  ...createPageMetadata({
+    title: "Mobile Accessories for Everyday Tech",
+    description:
+      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+    path: "/",
+  }),
+  title: "UniTech | Mobile Accessories in Bangladesh",
+};
 
 const page = () => {
   

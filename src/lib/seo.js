@@ -42,9 +42,22 @@ export function createPageMetadata({ title, description, path, image }) {
 }
 
 export function createNoIndexMetadata(title, description) {
+  const socialTitle = `${title} | UniTech`;
+
   return {
     title,
     description,
+    openGraph: {
+      title: socialTitle,
+      description,
+      siteName: "UniTech",
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title: socialTitle,
+      description,
+    },
     robots: {
       index: false,
       follow: false,

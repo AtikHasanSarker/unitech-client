@@ -30,9 +30,6 @@ export const metadata = {
   ],
   creator: "UniTech",
   publisher: "UniTech",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "UniTech | Mobile Accessories in Bangladesh",
     description:
