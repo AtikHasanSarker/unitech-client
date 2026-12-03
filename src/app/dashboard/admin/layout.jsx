@@ -1,6 +1,12 @@
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/session";
 import AdminLayoutClient from "./AdminLayoutClient";
+import { createNoIndexMetadata } from "@/lib/seo";
+
+export const metadata = createNoIndexMetadata(
+  "Admin Dashboard",
+  "UniTech store administration.",
+);
 
 export default function AdminLayout({ children }) {
   return (

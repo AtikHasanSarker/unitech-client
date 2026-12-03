@@ -1,30 +1,39 @@
-import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap() {
-  const baseUrl = "https://unitechbd.vercel.app";
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
       changeFrequency: "daily",
       priority: 1,
     },
     {
-      url: `${baseUrl}/products`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/products`,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/brands`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/brands`,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/deals`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/trending`,
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/about`,
       changeFrequency: "monthly",
       priority: 0.7,
     },

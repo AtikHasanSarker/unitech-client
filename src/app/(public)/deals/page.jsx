@@ -14,6 +14,14 @@ import {
   hasSellablePrice,
   hasValidDiscountPrice,
 } from "@/lib/product-price";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Student Deals on Tech Accessories",
+  description:
+    "Discover budget-friendly mobile accessories and everyday tech for NSTU students, with convenient delivery in Noakhali from UniTech.",
+  path: "/deals",
+});
 
 const MAX_PRODUCTS = 20;
 const formatPrice = (value) =>

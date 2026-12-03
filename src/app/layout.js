@@ -3,6 +3,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import MainLayout from "@/components/layout/MainLayout";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { SITE_URL } from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -11,9 +12,55 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  title: "UniTech",
-  description: "Your Campus Tech Store",
-
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "UniTech | Mobile Accessories in Bangladesh",
+    template: "%s | UniTech",
+  },
+  description:
+    "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+  applicationName: "UniTech",
+  keywords: [
+    "mobile accessories Bangladesh",
+    "tech accessories Noakhali",
+    "NSTU student deals",
+    "chargers",
+    "earbuds",
+    "phone accessories",
+  ],
+  creator: "UniTech",
+  publisher: "UniTech",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "UniTech | Mobile Accessories in Bangladesh",
+    description:
+      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+    url: SITE_URL,
+    siteName: "UniTech",
+    locale: "en_BD",
+    type: "website",
+    images: ["/images/banner1.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "UniTech | Mobile Accessories in Bangladesh",
+    description:
+      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+    images: ["/images/banner1.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "e7vG_FNnly4oY7aGb62mq70stwo0iv_xFg2859X_rps",
   },

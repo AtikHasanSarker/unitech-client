@@ -19,6 +19,14 @@ import {
   BriefcaseBusiness,
 } from "lucide-react";
 import Image from "next/image";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "About UniTech",
+  description:
+    "Learn about UniTech, a student-focused mobile accessories store created for convenient shopping in Noakhali and the NSTU community.",
+  path: "/about",
+});
 
 const values = [
   {

@@ -2,6 +2,14 @@ import Link from "next/link";
 import { ArrowRight, Flame, PackageSearch } from "lucide-react";
 import { getProducts } from "@/lib/api/product";
 import TrendingProductsClient from "./TrendingProductsClient";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Trending Mobile Accessories",
+  description:
+    "Browse popular and trending mobile accessories, audio gadgets and tech essentials from the UniTech collection.",
+  path: "/trending",
+});
 
 const MAX_PRODUCTS = 10;
 

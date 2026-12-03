@@ -2,6 +2,14 @@ import { Suspense } from "react";
 import { getCachedCategories } from "@/lib/api/category";
 import { getCachedProducts } from "@/lib/api/product";
 import ProductsPageClient from "./ProductsPageClient";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Shop Mobile Accessories and Tech",
+  description:
+    "Browse UniTech's collection of mobile accessories, chargers, audio gadgets and everyday tech, with student-friendly shopping in Noakhali, Bangladesh.",
+  path: "/products",
+});
 
 export default function ProductsPage({ searchParams }) {
   return (

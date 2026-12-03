@@ -1,11 +1,12 @@
-const BASE_URL = "https://unitechbd.vercel.app";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots() {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/api/",
     },
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

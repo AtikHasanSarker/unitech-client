@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Mobile Accessory Brands",
+  description:
+    "Explore mobile accessory brands at UniTech, including Apple, Xiaomi, Baseus, Hoco, Oraimo, QCY and more.",
+  path: "/brands",
+});
 
 const brands = [
   {
