@@ -8,7 +8,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@heroui/react";
 
 const benefits = [
   {
@@ -161,14 +160,15 @@ export default function WhyChooseUs() {
               </p>
             </div>
 
-            <Link href="/products">
-              <Button className="group h-12 shrink-0 rounded-full bg-blue-600 px-7 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-blue-600/30">
-                Explore Products
-                <ArrowRight
-                  size={17}
-                  className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Button>
+            <Link
+              href="/products"
+              className="group inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-blue-600 px-7 font-semibold text-white shadow-lg shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-blue-600/30"
+            >
+              Explore Products
+              <ArrowRight
+                size={17}
+                className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </div>

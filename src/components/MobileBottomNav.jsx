@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PhoneCall, House, Store, ShoppingCart } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { WhatsappIcon } from "@/components/ui/SocialIcons";
 import { useCart } from "@/components/cart/CartProvider";
 
 const navItems = [
@@ -16,7 +16,7 @@ const navItems = [
   {
     label: "WhatsApp",
     href: "https://wa.me/+8801604498384",
-    icon: FaWhatsapp,
+    icon: WhatsappIcon,
     type: "external",
   },
   {

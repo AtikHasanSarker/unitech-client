@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, GraduationCap, Truck } from "lucide-react";
+import nstuCampusImg from "../../../public/images/nstu.png";
 
 export default function CampusDelivery() {
   return (
@@ -46,9 +47,10 @@ export default function CampusDelivery() {
 
           <div className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-[360px]">
             <Image
-              src="/images/nstu.png"
+              src={nstuCampusImg}
               alt="NSTU Shaheed Minar on campus"
               fill
+              placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover object-center"
             />

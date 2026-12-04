@@ -1,5 +1,5 @@
 'use client';
-import { Button } from '@heroui/react';
+
 import { Check, ShoppingCart } from 'lucide-react';
 import React, { useState } from 'react';
 import { useCart } from '@/components/cart/CartProvider';
@@ -23,10 +23,10 @@ const ActionButton = ({ product }) => {
 
   return (
     <div>
-      <Button
+      <button
         type="button"
         onClick={handleAdd}
-        isDisabled={!product.stock || isAdding}
+        disabled={!product.stock || isAdding}
         aria-label={
           !product.stock
             ? "Unavailable"
@@ -41,25 +41,25 @@ const ActionButton = ({ product }) => {
             <span>Adding...</span>
           ) : (
             <>
-            {/* Add to Cart Text */}
-            <span className="absolute inset-0 flex items-center justify-center gap-2 transition-all duration-400 ease-out group-hover/cart:-translate-y-full group-hover/cart:opacity-0">
-              Add to Cart
-            </span>
+              {/* Add to Cart Text */}
+              <span className="absolute inset-0 flex items-center justify-center gap-2 transition-all duration-400 ease-out group-hover/cart:-translate-y-full group-hover/cart:opacity-0">
+                Add to Cart
+              </span>
 
-            {/* Sliding Cart Icon */}
-            <span className="absolute inset-0 flex translate-y-full items-center justify-center transition-transform duration-400 ease-out group-hover/cart:translate-y-0">
-              {isAdded ? (
-                <Check size={20} strokeWidth={2.2} />
-              ) : (
-                <ShoppingCart size={20} strokeWidth={2.2} />
-              )}
-            </span>
+              {/* Sliding Cart Icon */}
+              <span className="absolute inset-0 flex translate-y-full items-center justify-center transition-transform duration-400 ease-out group-hover/cart:translate-y-0">
+                {isAdded ? (
+                  <Check size={20} strokeWidth={2.2} />
+                ) : (
+                  <ShoppingCart size={20} strokeWidth={2.2} />
+                )}
+              </span>
             </>
           )
         ) : (
           <span>Unavailable</span>
         )}
-      </Button>
+      </button>
     </div>
   );
 };

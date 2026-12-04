@@ -106,7 +106,7 @@ export default function BrandsPage() {
               height={80}
               src={brand.logo}
               alt={`${brand.name} logo`}
-              unoptimized
+              sizes="(max-width: 640px) 40vw, 120px"
               className="object-contain w-full transition-transform duration-200 group-hover:scale-110"
             />
           </Link>

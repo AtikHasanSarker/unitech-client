@@ -21,9 +21,23 @@ export const getProducts = async (filters = {}, options = {}) => {
 
 const getCachedProductsData = async (filters) => {
     "use cache";
-    cacheLife({ stale: 30, revalidate: 30, expire: 300 });
     cacheTag("products");
-    return serverFetch(getProductsPath(filters));
+    try {
+        const result = await serverFetch(getProductsPath(filters));
+        if (result?.success) {
+            cacheLife("minutes");
+            return result;
+        }
+        cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+        return result;
+    } catch {
+        cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+        return {
+            success: false,
+            message: "Could not connect to the product service.",
+            data: [],
+        };
+    }
 };
 
 export const getCachedProducts = async (filters = {}) => {
@@ -32,26 +46,56 @@ export const getCachedProducts = async (filters = {}) => {
 
 export const getProductById = async (productId, options = {}) => {
     return serverFetch(`products/${productId}`, options);
-}
+};
+
+const getCachedProductByIdData = async (productId) => {
+    "use cache";
+    cacheTag("products", `product-${productId}`);
+    try {
+        const result = await serverFetch(`products/${productId}`);
+        if (result?.success) {
+            cacheLife("minutes");
+            return result;
+        }
+        cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+        return result;
+    } catch {
+        cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+        return {
+            success: false,
+            message: "Could not connect to the product service.",
+            data: null,
+        };
+    }
+};
+
+export const getCachedProductById = async (productId) => {
+    return getCachedProductByIdData(productId);
+};
 
 export const addProduct = async (productData) => {
     await requireAdmin();
     const result = await serverMutation('products', productData, 'POST');
     if (result?.success) updateTag("products");
     return result;
-}
+};
 
 export const updateProduct = async (productId, productData) => {
     await requireAdmin();
     const result = await serverMutation(`products/${productId}`, productData, 'PATCH');
-    if (result?.success) updateTag("products");
+    if (result?.success) {
+        updateTag("products");
+        updateTag(`product-${productId}`);
+    }
     return result;
-}
+};
 
 export const deleteProduct = async (productId) => {
     await requireAdmin();
     const result = await serverMutation(`products/${productId}`, {}, 'DELETE');
-    if (result?.success) updateTag("products");
+    if (result?.success) {
+        updateTag("products");
+        updateTag(`product-${productId}`);
+    }
     return result;
-}
-
+};

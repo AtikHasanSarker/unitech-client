@@ -1,39 +1,32 @@
-"use client";
-
 import { Suspense } from "react";
-import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FloatingChat from "../FloatingChat";
-import MobileBottomNav from "../MobileBottomNav";
-
-function MainLayoutContent({ children }) {
-  const pathname = usePathname();
-
-  const isAdminRoute =
-    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-
-  if (isAdminRoute) {
-    return children;
-  }
-
-  return (
-    <>
-      <Navbar />
-      <main>
-        {children}
-        <FloatingChat />
-      </main>
-      <Footer />
-      <MobileBottomNav />
-    </>
-  );
-}
+import FloatingChat from "@/components/FloatingChat";
+import MobileBottomNav from "@/components/MobileBottomNav";
+import HideOnAdmin from "@/components/layout/HideOnAdmin";
 
 export default function MainLayout({ children }) {
   return (
-    <Suspense fallback={null}>
-      <MainLayoutContent>{children}</MainLayoutContent>
-    </Suspense>
+    <>
+      <Suspense fallback={null}>
+        <HideOnAdmin>
+          <Navbar />
+        </HideOnAdmin>
+      </Suspense>
+      <div className="flex-1">
+        {children}
+        <Suspense fallback={null}>
+          <HideOnAdmin>
+            <FloatingChat />
+          </HideOnAdmin>
+        </Suspense>
+      </div>
+      <Suspense fallback={null}>
+        <HideOnAdmin>
+          <Footer />
+          <MobileBottomNav />
+        </HideOnAdmin>
+      </Suspense>
+    </>
   );
 }

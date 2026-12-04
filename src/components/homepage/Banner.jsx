@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import banner1 from "../../../public/images/banner1.png";
+import banner2 from "../../../public/images/banner2.png";
+import banner3 from "../../../public/images/banner3.png";
 
 const banners = [
   {
-    src: "/images/banner1.png",
+    src: banner1,
     alt: "Apple AirPods Pro 2nd Generation Dubai Version",
   },
   {
-    src: "/images/banner2.png",
+    src: banner2,
     alt: "Ven-Dens 20000mAh power bank with built-in charging cable",
   },
   {
-    src: "/images/banner3.png",
+    src: banner3,
     alt: "HTC rechargeable hair trimmer AT-1210",
   },
 ];
@@ -47,6 +50,8 @@ export default function HeroBanner() {
     }
   };
 
+  const activeBanner = banners[activeIndex];
+
   return (
     <section className="relative overflow-hidden bg-white my-6">
       <div className="mx-auto container px-5">
@@ -66,19 +71,32 @@ export default function HeroBanner() {
         >
           <Link
             href="/products"
-            aria-label={`Browse products: ${banners[activeIndex].alt}`}
+            aria-label={`Browse products: ${activeBanner.alt}`}
             className="absolute inset-0 z-0 block focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-blue-600"
           >
-            <Image
-              key={banners[activeIndex].src}
-              src={banners[activeIndex].src}
-              alt={banners[activeIndex].alt}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 92vw, 1280px"
-              loading={activeIndex === 0 ? "eager" : "lazy"}
-              fetchPriority={activeIndex === 0 ? "high" : "auto"}
-              className="object-contain"
-            />
+            {activeIndex === 0 ? (
+              <Image
+                key={activeBanner.alt}
+                src={activeBanner.src}
+                alt={activeBanner.alt}
+                fill
+                preload
+                placeholder="blur"
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 92vw, 1280px"
+                className="object-contain"
+              />
+            ) : (
+              <Image
+                key={activeBanner.alt}
+                src={activeBanner.src}
+                alt={activeBanner.alt}
+                fill
+                loading="eager"
+                placeholder="blur"
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 92vw, 1280px"
+                className="object-contain"
+              />
+            )}
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/10 via-transparent to-white/5" />
           </Link>
 
@@ -88,7 +106,7 @@ export default function HeroBanner() {
           >
             {banners.map((banner, index) => (
               <button
-                key={banner.src}
+                key={banner.alt}
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Show banner ${index + 1}`}

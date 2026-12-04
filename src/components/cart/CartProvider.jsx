@@ -8,9 +8,11 @@ import {
   useRef,
   useState,
 } from "react";
+import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import { useSession } from "@/lib/auth-client";
-import CartDrawer from "./CartDrawer";
+
+const CartDrawer = dynamic(() => import("./CartDrawer"), { ssr: false });
 import {
   addCartItem,
   clearCart as clearUserCart,
@@ -225,8 +227,13 @@ export function CartProvider({ children }) {
   const [cartOwnerKey, setCartOwnerKey] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const initializationRef = useRef(new Map());
   const closeCartDrawer = useCallback(() => setIsCartDrawerOpen(false), []);
+  const openCartDrawer = useCallback(() => {
+    setHasOpenedDrawer(true);
+    setIsCartDrawerOpen(true);
+  }, []);
 
   useEffect(() => {
     if (sessionPending) return;
@@ -320,7 +327,7 @@ export function CartProvider({ children }) {
           return false;
         }
         setStoredItems(normalizeCartResponse(result.data));
-        if (openDrawer) setIsCartDrawerOpen(true);
+        if (openDrawer) openCartDrawer();
         return true;
       } catch {
         toast.error("Could not add this product to your cart.");
@@ -365,7 +372,7 @@ export function CartProvider({ children }) {
           ? current.map((item) => (item.id === productId ? cartItem : item))
           : [...current, cartItem];
       });
-      if (openDrawer) setIsCartDrawerOpen(true);
+      if (openDrawer) openCartDrawer();
 
       return true;
     } catch {
@@ -536,17 +543,19 @@ export function CartProvider({ children }) {
       }}
     >
       {children}
-      <CartDrawer
-        isOpen={isCartDrawerOpen}
-        onClose={closeCartDrawer}
-        items={items}
-        subtotal={items.reduce(
-          (subtotal, item) =>
-            subtotal + getEffectivePrice(item) * item.quantity,
-          0,
-        )}
-        onRemove={removeItem}
-      />
+      {hasOpenedDrawer && (
+        <CartDrawer
+          isOpen={isCartDrawerOpen}
+          onClose={closeCartDrawer}
+          items={items}
+          subtotal={items.reduce(
+            (subtotal, item) =>
+              subtotal + getEffectivePrice(item) * item.quantity,
+            0,
+          )}
+          onRemove={removeItem}
+        />
+      )}
     </CartContext.Provider>
   );
 }

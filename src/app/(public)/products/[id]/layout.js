@@ -1,9 +1,9 @@
-import { getProductById } from "@/lib/api/product";
+import { getCachedProductById } from "@/lib/api/product";
 import { createNoIndexMetadata, createPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const response = await getProductById(id);
+  const response = await getCachedProductById(id);
   const product = response?.success ? response.data : null;
 
   if (!product) {

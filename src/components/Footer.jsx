@@ -6,7 +6,12 @@ import {
   Phone,
   ArrowUpRight,
 } from "lucide-react";
-import { FaFacebook, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  WhatsappIcon,
+  YouTubeIcon,
+} from "@/components/ui/SocialIcons";
 
 const footerLinks = {
   Shop: [
@@ -31,22 +36,22 @@ const footerLinks = {
 
 const socialLinks = [
   {
-    icon: FaFacebook,
+    icon: FacebookIcon,
     href: "https://www.facebook.com/unitechfa",
     label: "Facebook",
   },
   {
-    icon: FaWhatsapp,
+    icon: WhatsappIcon,
     href: "https://wa.me/+8801604498384",
     label: "Whatsapp",
   },
   {
-    icon: FaInstagram,
+    icon: InstagramIcon,
     href: "#",
     label: "Instagram",
   },
   {
-    icon: FaYoutube,
+    icon: YouTubeIcon,
     href: "#",
     label: "YouTube",
   },

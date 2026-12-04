@@ -29,9 +29,11 @@ import {
   Laptop,
 } from "lucide-react";
 import { getEffectivePrice } from "@/lib/product-price";
-import { Button } from "@heroui/react";
-import { FaFacebook, FaYoutube } from "react-icons/fa";
-import { BsInstagram } from "react-icons/bs";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  YouTubeIcon,
+} from "@/components/ui/SocialIcons";
 import { useCart } from "@/components/cart/CartProvider";
 import { useWishlist } from "@/components/wishlist/useWishlist";
 import { getProducts } from "@/lib/api/product";
@@ -131,19 +133,19 @@ const socialLinks = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/unitechfa",
-    icon: FaFacebook,
+    icon: FacebookIcon,
     hoverColor: "hover:text-blue-500",
   },
   {
     name: "Instagram",
     href: "#",
-    icon: BsInstagram,
+    icon: InstagramIcon,
     hoverColor: "hover:text-pink-500",
   },
   {
     name: "YouTube",
     href: "#",
-    icon: FaYoutube,
+    icon: YouTubeIcon,
     hoverColor: "hover:text-red-500",
   },
 ];
@@ -380,7 +382,7 @@ export default function Navbar() {
                 alt="UniTech"
                 width={180}
                 height={50}
-                priority
+                loading="eager"
                 className="h-auto w-[120px] object-contain sm:w-[155px] lg:w-[175px]"
               />
             </Link>
@@ -417,14 +419,13 @@ export default function Navbar() {
                   className="min-w-0 flex-1 bg-transparent px-4 text-xs text-white outline-none placeholder:text-slate-500"
                 />
 
-                <Button
+                <button
                   type="submit"
-                  isIconOnly
                   aria-label="Search"
-                  className="h-full w-14 min-w-14 rounded-none rounded-r-full bg-blue-600 text-white transition-colors hover:bg-blue-500"
+                  className="inline-flex h-full w-14 min-w-14 shrink-0 cursor-pointer items-center justify-center rounded-none rounded-r-full bg-blue-600 text-white transition-colors hover:bg-blue-500"
                 >
-                  <Search />
-                </Button>
+                  <Search size={17} />
+                </button>
               </div>
               <div id="desktop-product-suggestions">
                 {renderSearchSuggestions("desktop")}
@@ -543,14 +544,13 @@ export default function Navbar() {
                 className="min-w-0 flex-1 bg-transparent px-2 text-xs text-white outline-none placeholder:text-slate-500"
               />
 
-              <Button
+              <button
                 type="submit"
-                isIconOnly
                 aria-label="Search"
-                className="h-full w-12 min-w-12 rounded-none rounded-r-full bg-blue-600 text-white hover:bg-blue-500"
+                className="inline-flex h-full w-12 min-w-12 shrink-0 cursor-pointer items-center justify-center rounded-none rounded-r-full bg-blue-600 text-white transition-colors hover:bg-blue-500"
               >
                 <Search size={16} />
-              </Button>
+              </button>
             </div>
             <div id="mobile-product-suggestions">
               {renderSearchSuggestions("mobile")}

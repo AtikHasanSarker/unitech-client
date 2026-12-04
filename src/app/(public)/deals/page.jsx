@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import {
   ArrowRight,
   GraduationCap,
@@ -7,7 +9,8 @@ import {
   PackageSearch,
   ShieldCheck,
 } from "lucide-react";
-import { getProducts } from "@/lib/api/product";
+import { getCachedProducts } from "@/lib/api/product";
+import nstuCampusImg from "../../../../public/images/nstu.png";
 import ActionButton from "@/components/ui/ActionButton";
 import {
   getEffectivePrice,
@@ -62,10 +65,11 @@ export default function DealsPage() {
 
           <div className="relative min-h-64 border-t border-slate-200 bg-slate-100 sm:min-h-80 lg:min-h-95 lg:border-l lg:border-t-0">
             <Image
-              src="/images/nstu.png"
+              src={nstuCampusImg}
               alt="Students at Noakhali Science and Technology University"
               fill
-              priority
+              preload
+              placeholder="blur"
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover object-center"
             />
@@ -98,7 +102,9 @@ export default function DealsPage() {
             </div>
           </div>
 
-          <DealsProducts />
+          <Suspense fallback={<DealsProductsSkeleton />}>
+            <DealsProducts />
+          </Suspense>
         </section>
 
         <aside className="mt-12 flex flex-col gap-4 rounded-xl border border-blue-100 bg-blue-50/70 p-5 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
@@ -119,11 +125,34 @@ export default function DealsPage() {
   );
 }
 
-async function DealsProducts() {
-  const fetchProducts = await getProducts(
-    { page: 1, limit: MAX_PRODUCTS },
-    { next: { revalidate: 60 } },
+function DealsProductsSkeleton() {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+      {Array.from({ length: 8 }).map((_, index) => (
+        <div
+          key={index}
+          className="animate-pulse rounded-xl border border-slate-200 bg-white p-3"
+        >
+          <div className="aspect-square rounded-lg bg-slate-100" />
+          <div className="mt-3 h-4 w-3/4 rounded bg-slate-100" />
+          <div className="mt-2 h-4 w-1/2 rounded bg-slate-100" />
+        </div>
+      ))}
+    </div>
   );
+}
+
+async function DealsProducts() {
+  let fetchProducts = null;
+  try {
+    fetchProducts = await getCachedProducts({
+      page: 1,
+      limit: MAX_PRODUCTS,
+    });
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error("Failed to load deals products:", error);
+  }
 
   const products = (Array.isArray(fetchProducts?.data) ? fetchProducts.data : [])
     .filter(

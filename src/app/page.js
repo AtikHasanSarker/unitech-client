@@ -22,7 +22,7 @@ export const metadata = {
 const page = () => {
   
   return (
-    <div>
+    <main>
       <HeroBanner/>
       <ShopByCategory/>
       <NewArrivals/>
@@ -31,7 +31,7 @@ const page = () => {
       <WhyChooseUs/>
       {/* <StudentDiscount/> */}
       <Newsletter/>
-    </div>
+    </main>
   );
 };
 

@@ -10,9 +10,23 @@ export const getCategories = async () => {
 
 const getCachedCategoriesData = async () => {
   "use cache";
-  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   cacheTag("categories");
-  return getCategories();
+  try {
+    const result = await getCategories();
+    if (result?.success) {
+      cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
+      return result;
+    }
+    cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+    return result;
+  } catch {
+    cacheLife({ stale: 30, revalidate: 5, expire: 60 });
+    return {
+      success: false,
+      message: "Could not connect to the category service.",
+      data: [],
+    };
+  }
 };
 
 export const getCachedCategories = async () => {

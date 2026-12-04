@@ -15,8 +15,12 @@ import {
   Truck,
   ShoppingBasket,
 } from "lucide-react";
-import OrderPlacementModal from "./OrderPlacementModal";
+import dynamic from "next/dynamic";
 import { useCart } from "@/components/cart/CartProvider";
+
+const OrderPlacementModal = dynamic(() => import("./OrderPlacementModal"), {
+  ssr: false,
+});
 import { getEffectivePrice } from "@/lib/product-price";
 
 const formatPrice = (price) => `৳${Number(price || 0).toLocaleString("en-BD")}`;
@@ -358,16 +362,18 @@ export default function CartPage() {
       </main>
 
       {/* Order placement modal */}
-      <OrderPlacementModal
-        isOpen={isOrderModalOpen}
-        onClose={() => setIsOrderModalOpen(false)}
-        cartItems={cart}
-        onOrderPlaced={(order) => {
-          refreshCart();
+      {isOrderModalOpen && (
+        <OrderPlacementModal
+          isOpen={isOrderModalOpen}
+          onClose={() => setIsOrderModalOpen(false)}
+          cartItems={cart}
+          onOrderPlaced={(order) => {
+            refreshCart();
 
-          toast.success(`Order ${order._id} placed successfully.`);
-        }}
-      />
+            toast.success(`Order ${order._id} placed successfully.`);
+          }}
+        />
+      )}
     </>
   );
 }

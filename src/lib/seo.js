@@ -1,5 +1,5 @@
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://unitech24.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://unitechbd.vercel.app"
 ).replace(/\/+$/, "");
 
 const DEFAULT_IMAGE = "/images/banner1.png";

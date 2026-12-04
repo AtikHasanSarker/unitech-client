@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowRight, Mail, Sparkles } from "lucide-react";
-import { Button, Input } from "@heroui/react";
 import { subscribeToNewsletter } from "@/lib/api/site";
 
 export default function Newsletter() {
@@ -113,14 +112,14 @@ export default function Newsletter() {
                     />
                   </div>
 
-                  <Button
+                  <button
                     type="submit"
-                    isDisabled={isSubmitting}
-                    className="h-12 shrink-0 rounded-full bg-blue-600 px-6 font-semibold text-white transition-colors hover:bg-blue-500"
+                    disabled={isSubmitting}
+                    className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-blue-600 px-6 font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? "Subscribing..." : "Subscribe"}
                     <ArrowRight size={17} className="ml-2" />
-                  </Button>
+                  </button>
                 </div>
 
                 <p className="mt-3 text-xs leading-5 text-slate-500">

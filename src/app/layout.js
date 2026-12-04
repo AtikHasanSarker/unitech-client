@@ -3,11 +3,13 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import MainLayout from "@/components/layout/MainLayout";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { SITE_URL } from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
   variable: "--font-poppins",
 });
 
@@ -71,7 +73,9 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <MainLayout>{children}</MainLayout>
+          <WishlistProvider>
+            <MainLayout>{children}</MainLayout>
+          </WishlistProvider>
         </CartProvider>
         <Toaster
           position="top-right"

@@ -3,7 +3,7 @@ import React from "react";
 import ActionButton from "./ActionButton";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Star } from "lucide-react";
+import { Heart, ImageOff, Star } from "lucide-react";
 const formatPrice = (price) => `৳${Number(price).toLocaleString("en-BD")}`;
 
 const ProductCard = ({ product, isWishListed, onWishlist }) => {
@@ -31,14 +31,19 @@ const ProductCard = ({ product, isWishListed, onWishlist }) => {
           aria-label={`View ${product.name}`}
           className="absolute inset-0 bg-white"
         >
-          <Image
-            width={100}
-            height={200}
-            src={product.images?.[0]}
-            alt={product.name}
-            loading="lazy"
-            className="h-full mx-auto w-auto p-2 transition-transform duration-500 group-hover:scale-[1.04]"
-          />
+          {product.images?.[0] ? (
+            <Image
+              fill
+              sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 23vw"
+              src={product.images[0]}
+              alt={product.name}
+              className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-slate-300">
+              <ImageOff size={28} aria-hidden="true" />
+            </div>
+          )}
         </Link>
 
         {(product.badge || discount > 0) && (
