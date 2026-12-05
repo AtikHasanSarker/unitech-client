@@ -1,6 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
-
-export const revalidate = 3600;
+import { cacheLife } from "next/cache";
 
 const API_URL = "https://unitech-server-smoky.vercel.app/api/products";
 
@@ -18,11 +17,6 @@ const staticPages = [
   {
     url: `${SITE_URL}/brands`,
     changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: `${SITE_URL}/deals`,
-    changeFrequency: "daily",
     priority: 0.8,
   },
   {
@@ -45,9 +39,7 @@ const staticPages = [
 async function getAllActiveProducts() {
   try {
     const fetchPage = async (page) => {
-      const response = await fetch(`${API_URL}?page=${page}&limit=100`, {
-        next: { revalidate: 3600 },
-      });
+      const response = await fetch(`${API_URL}?page=${page}&limit=100`);
 
       if (!response.ok) {
         throw new Error(`Product API error: ${response.status}`);
@@ -95,6 +87,9 @@ async function getAllActiveProducts() {
 }
 
 export default async function sitemap() {
+  "use cache";
+  cacheLife({ revalidate: 3600 });
+
   const products = await getAllActiveProducts();
 
   const productPages = products.map((product) => {

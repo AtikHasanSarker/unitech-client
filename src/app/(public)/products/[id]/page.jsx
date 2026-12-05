@@ -3,8 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { unstable_rethrow } from "next/navigation";
 import { ChevronLeft, ChevronRight, ImageOff, Package } from "lucide-react";
+
 import { getCachedProductById, getCachedProducts } from "@/lib/api/product";
+
 import { getEffectivePrice, hasValidDiscountPrice } from "@/lib/product-price";
+
+import { SITE_URL } from "@/lib/seo";
+
 import ProductDetailClient from "./ProductDetailClient";
 
 const formatPrice = (price) => `৳${Number(price || 0).toLocaleString("en-BD")}`;
@@ -27,13 +32,17 @@ const normalizeSpecifications = (specifications, product) => {
   if (Array.isArray(specifications)) {
     const entries = specifications
       .map((specification) => {
-        if (Array.isArray(specification)) return specification;
+        if (Array.isArray(specification)) {
+          return specification;
+        }
+
         if (specification && typeof specification === "object") {
           return [
             specification.key ?? specification.label,
             specification.value,
           ];
         }
+
         return [];
       })
       .filter(
@@ -48,6 +57,7 @@ const normalizeSpecifications = (specifications, product) => {
     }
   } else if (specifications && typeof specifications === "object") {
     const entries = Object.entries(specifications);
+
     if (entries.length > 0) {
       return entries.map(([key, value]) => [
         key,
@@ -62,6 +72,104 @@ const normalizeSpecifications = (specifications, product) => {
   ]);
 };
 
+// Convert product images into absolute URLs for Google.
+const getAbsoluteProductImages = (images) => {
+  if (!Array.isArray(images)) {
+    return [];
+  }
+
+  return images
+    .filter((image) => typeof image === "string" && image.trim().length > 0)
+    .map((image) => {
+      try {
+        const imageUrl = new URL(image, SITE_URL);
+
+        if (imageUrl.protocol !== "https:" && imageUrl.protocol !== "http:") {
+          return null;
+        }
+
+        return imageUrl.toString();
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+};
+
+// Generate Product Structured Data (JSON-LD).
+const createProductSchema = (product, productId) => {
+  const productUrl = `${SITE_URL}/products/${encodeURIComponent(productId)}`;
+
+  const productImages = getAbsoluteProductImages(product.images);
+
+  const effectivePrice = Number(getEffectivePrice(product));
+
+  const stock = Number(product.stock);
+
+  const hasValidPrice = Number.isFinite(effectivePrice) && effectivePrice > 0;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+
+    name: String(product.name || "Mobile Accessory"),
+
+    description: String(
+      product.description ||
+        `${product.name || "Mobile accessory"} available at UniTech.`,
+    ),
+
+    url: productUrl,
+
+    ...(productImages.length > 0 && {
+      image: productImages,
+    }),
+
+    ...(product.sku && {
+      sku: String(product.sku),
+    }),
+
+    ...(product.brand && {
+      brand: {
+        "@type": "Brand",
+        name: String(product.brand),
+      },
+    }),
+
+    ...(product.category && {
+      category: String(product.category),
+    }),
+
+    ...(hasValidPrice && {
+      offers: {
+        "@type": "Offer",
+
+        url: productUrl,
+
+        priceCurrency: "BDT",
+
+        price: effectivePrice,
+
+        availability:
+          Number.isFinite(stock) && stock > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+
+        itemCondition: "https://schema.org/NewCondition",
+
+        seller: {
+          "@type": "Organization",
+          name: "UniTech",
+          url: SITE_URL,
+        },
+      },
+    }),
+  };
+
+  // Prevent HTML/script injection through JSON-LD values.
+  return JSON.stringify(schema).replace(/</g, "\\u003c");
+};
+
 function ProductDetailsFallback() {
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
@@ -70,14 +178,17 @@ function ProductDetailsFallback() {
           <div className="h-4 w-56 animate-pulse rounded bg-slate-100" />
         </div>
       </div>
+
       <section className="mx-auto container px-5 py-7 sm:py-10 lg:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="aspect-square animate-pulse rounded-3xl border border-slate-200 bg-white" />
+
           <div className="space-y-4">
             <div className="h-6 w-28 animate-pulse rounded bg-slate-200" />
             <div className="h-10 w-3/4 animate-pulse rounded bg-slate-200" />
             <div className="h-8 w-40 animate-pulse rounded bg-slate-200" />
             <div className="h-24 w-full animate-pulse rounded-xl bg-slate-100" />
+
             <div className="grid grid-cols-2 gap-3 pt-4">
               <div className="h-12 animate-pulse rounded-xl bg-slate-200" />
               <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
@@ -128,6 +239,7 @@ async function RelatedProducts({ category, currentProductId }) {
     }
   } catch (error) {
     unstable_rethrow(error);
+
     console.error("Failed to load related products:", error);
   }
 
@@ -168,6 +280,7 @@ async function RelatedProducts({ category, currentProductId }) {
               <span className="font-bold text-slate-900">
                 {formatPrice(getEffectivePrice(item))}
               </span>
+
               {hasValidDiscountPrice(item) && (
                 <span className="text-xs text-slate-400 line-through">
                   {formatPrice(item.price)}
@@ -184,6 +297,7 @@ async function RelatedProducts({ category, currentProductId }) {
 async function ProductDetailsContent({ params }) {
   const resolvedParams = await params;
   const rawId = resolvedParams?.id;
+
   const productId = Array.isArray(rawId) ? rawId[0] : rawId;
 
   let result;
@@ -193,6 +307,7 @@ async function ProductDetailsContent({ params }) {
     result = await getCachedProductById(productId);
   } catch (error) {
     unstable_rethrow(error);
+
     productError = "Could not connect to the product service.";
   }
 
@@ -230,21 +345,36 @@ async function ProductDetailsContent({ params }) {
 
   const normalizedProduct = {
     ...currentProduct,
+
     id: String(currentProduct._id),
+
     images: currentProduct.images?.length
       ? currentProduct.images
       : ["/favicon.ico"],
+
     features: Array.isArray(currentProduct.features)
       ? currentProduct.features
       : [],
+
     specifications: normalizeSpecifications(
       currentProduct.specifications,
       currentProduct,
     ),
   };
 
+  // Generate JSON-LD for this individual product.
+  const productJsonLd = createProductSchema(currentProduct, productId);
+
   return (
     <main className="min-h-screen bg-[#f8fafc] text-slate-900">
+      {/* Product Structured Data for Google */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: productJsonLd,
+        }}
+      />
+
       {/* Breadcrumb */}
       <div className="border-b border-slate-200 bg-white">
         <div className="mx-auto container px-5 py-4">
@@ -252,18 +382,24 @@ async function ProductDetailsContent({ params }) {
             <Link href="/" className="hover:text-blue-600">
               Home
             </Link>
+
             <ChevronRight size={13} />
+
             <Link href="/products" className="hover:text-blue-600">
               Products
             </Link>
+
             <ChevronRight size={13} />
+
             <Link
               href={`/products?category=${encodeURIComponent(normalizedProduct.category)}`}
               className="hover:text-blue-600"
             >
               {normalizedProduct.category}
             </Link>
+
             <ChevronRight size={13} />
+
             <span className="max-w-[180px] truncate font-medium text-slate-700 sm:max-w-xs">
               {normalizedProduct.name}
             </span>
@@ -282,6 +418,7 @@ async function ProductDetailsContent({ params }) {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
                 You may also like
               </p>
+
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
                 Related Products
               </h2>
@@ -291,7 +428,8 @@ async function ProductDetailsContent({ params }) {
               href="/products"
               className="hidden items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700 sm:inline-flex"
             >
-              View all <ChevronRight size={17} />
+              View all
+              <ChevronRight size={17} />
             </Link>
           </div>
 
