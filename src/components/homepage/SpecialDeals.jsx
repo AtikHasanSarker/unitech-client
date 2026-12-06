@@ -21,6 +21,7 @@ import {
   getEffectivePrice,
   hasValidDiscountPrice,
 } from "@/lib/product-price";
+import DecemberOfferBadge from "@/components/ui/DecemberOfferBadge";
 
 function formatPrice(price) {
   return `৳${price.toLocaleString("en-US")}`;
@@ -160,9 +161,7 @@ export default function SpecialDeals() {
 
                   {/* Discount Badge */}
                   {product.discount > 0 && (
-                    <span className="absolute left-2 top-2 rounded-lg bg-red-500 px-2 py-1 text-[10px] font-bold text-white shadow-sm sm:left-3 sm:top-3 sm:text-xs">
-                      -{product.discount}%
-                    </span>
+                    <DecemberOfferBadge discount={product.discount} />
                   )}
 
                   {/* Wishlist */}

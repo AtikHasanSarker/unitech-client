@@ -6,6 +6,7 @@ import { ArrowRight, ImageOff, Sparkles, Star } from "lucide-react";
 import { getCachedProducts } from "@/lib/api/product";
 import ActionButton from "@/components/ui/ActionButton";
 import WishlistToggleButton from "@/components/wishlist/WishlistToggleButton";
+import DecemberOfferBadge from "@/components/ui/DecemberOfferBadge";
 
 function formatPrice(price) {
   return `৳${Number(price).toLocaleString("en-US")}`;
@@ -110,26 +111,20 @@ async function NewArrivalsGrid() {
               </Link>
 
               {/* Product Badge */}
-              {(product.badge || discount > 0) && (
-                <div className="absolute left-2 top-2 flex items-center gap-2 sm:left-3 sm:top-3">
-                  {product.badge && (
-                    <span
-                      className={`rounded-full px-3 py-1.25 text-[10px] font-bold text-white sm:text-xs ${
-                        product.badge === "TRENDING"
-                          ? "bg-violet-600"
-                          : "bg-emerald-600"
-                      }`}
-                    >
-                      {product.badge}
-                    </span>
-                  )}
+              {product.badge && (
+                <span
+                  className={`absolute left-2 top-2 rounded-full px-3 py-1.25 text-[10px] font-bold text-white sm:left-3 sm:top-3 sm:text-xs ${
+                    product.badge === "TRENDING"
+                      ? "bg-violet-600"
+                      : "bg-emerald-600"
+                  }`}
+                >
+                  {product.badge}
+                </span>
+              )}
 
-                  {discount > 0 && (
-                    <span className="rounded-full bg-[#242424] px-3 py-1.25 text-[10px] font-bold text-white sm:text-xs">
-                      -{discount}%
-                    </span>
-                  )}
-                </div>
+              {discount > 0 && (
+                <DecemberOfferBadge discount={discount} />
               )}
 
               {/* Wishlist Button */}

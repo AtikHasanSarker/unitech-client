@@ -26,6 +26,7 @@ import {
   getEffectivePrice,
   hasValidDiscountPrice,
 } from "@/lib/product-price";
+import DecemberOfferBadge from "@/components/ui/DecemberOfferBadge";
 
 const formatPrice = (price) => `৳${Number(price || 0).toLocaleString("en-BD")}`;
 
@@ -99,9 +100,7 @@ export default function ProductDetailClient({ product }) {
               )}
 
               {discount > 0 && (
-                <span className="absolute bottom-5 left-5 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600">
-                  Save {discount}%
-                </span>
+                <DecemberOfferBadge discount={discount} />
               )}
 
               <button

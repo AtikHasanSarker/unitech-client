@@ -24,6 +24,7 @@ import {
   getEffectivePrice,
   hasValidDiscountPrice,
 } from "@/lib/product-price";
+import DecemberOfferBadge from "@/components/ui/DecemberOfferBadge";
 
 function ProductCard({ product, onRemove, onAddToCart, isAdded }) {
   const effectivePrice = getEffectivePrice(product);
@@ -54,9 +55,7 @@ function ProductCard({ product, onRemove, onAddToCart, isAdded }) {
         )}
 
         {discount > 0 && (
-          <span className="absolute bottom-3 left-3 rounded-md bg-red-50 px-2 py-1 text-xs font-bold text-red-600">
-            -{discount}%
-          </span>
+          <DecemberOfferBadge discount={discount} />
         )}
 
         <button

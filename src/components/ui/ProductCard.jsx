@@ -4,6 +4,7 @@ import ActionButton from "./ActionButton";
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, ImageOff, Star } from "lucide-react";
+import DecemberOfferBadge from "./DecemberOfferBadge";
 const formatPrice = (price) => `৳${Number(price).toLocaleString("en-BD")}`;
 
 const ProductCard = ({ product, isWishListed, onWishlist }) => {
@@ -46,20 +47,14 @@ const ProductCard = ({ product, isWishListed, onWishlist }) => {
           )}
         </Link>
 
-        {(product.badge || discount > 0) && (
-          <div className="absolute left-5 top-5 flex flex-col items-start gap-1">
-            {product.badge && (
-              <span className="rounded-md bg-slate-900 px-2 py-1 text-[9px] font-bold tracking-wider text-white sm:text-[10px]">
-                {product.badge}
-              </span>
-            )}
+        {product.badge && (
+          <span className="absolute left-5 top-5 rounded-md bg-slate-900 px-2 py-1 text-[9px] font-bold tracking-wider text-white sm:text-[10px]">
+            {product.badge}
+          </span>
+        )}
 
-            {discount > 0 && (
-              <span className="rounded-full bg-[#242424] px-3 py-1.25 text-[10px] font-bold text-white sm:text-xs">
-                -{discount}%
-              </span>
-            )}
-          </div>
+        {discount > 0 && (
+          <DecemberOfferBadge discount={discount} />
         )}
 
         <button
