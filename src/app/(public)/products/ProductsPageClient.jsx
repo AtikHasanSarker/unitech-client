@@ -421,7 +421,7 @@ export default function ProductsPageClient({
               </h1>
 
               <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 sm:text-base">
-                Discover quality mobile accessories for your everyday campus
+                Discover quality Technology & Gadgets Store for your everyday campus
                 life.
               </p>
             </div>

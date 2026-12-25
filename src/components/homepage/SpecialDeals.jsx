@@ -122,7 +122,7 @@ export default function SpecialDeals() {
               </h3>
 
               <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                Shop selected mobile accessories at special prices.
+                Shop selected Technology & Gadgets Store at special prices.
               </p>
             </div>
           </div>

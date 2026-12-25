@@ -14,7 +14,7 @@ const benefits = [
     icon: BadgeCheck,
     title: "Quality Products",
     description:
-      "Find reliable mobile accessories selected for everyday performance and convenience.",
+      "Find reliable Technology & Gadgets Store selected for everyday performance and convenience.",
     number: "01",
     theme: {
       card: "bg-blue-50 border-blue-200 hover:bg-blue-100",
@@ -156,7 +156,7 @@ export default function WhyChooseUs() {
               </h3>
 
               <p className="mt-2 text-sm leading-6 text-slate-600">
-                Explore mobile accessories for your daily needs.
+                Explore Technology & Gadgets Store for your daily needs.
               </p>
             </div>
 

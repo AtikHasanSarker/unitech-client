@@ -7,9 +7,9 @@ import TrendingProductsClient from "./TrendingProductsClient";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Trending Mobile Accessories",
+  title: "Trending Technology & Gadgets Store",
   description:
-    "Browse popular and trending mobile accessories, audio gadgets and tech essentials from the UniTech collection.",
+    "Browse popular and trending Technology & Gadgets Store, audio gadgets and tech essentials from the UniTech collection.",
   path: "/trending",
 });
 

@@ -343,7 +343,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-7 container items-center justify-between px-5">
           {/* Location */}
           <div className="flex items-center gap-2 text-xs font-bold">
-            Welcome to Your Trusted Mobile Accessories Store!
+            Welcome to Your Trusted Technology & Gadgets Store!
           </div>
 
           {/* Utility Links + Phone */}
@@ -533,7 +533,7 @@ export default function Navbar() {
                 value={searchQuery}
                 onChange={(e) => updateSearchQuery(e.target.value)}
                 onFocus={() => setActiveSearchBox("mobile")}
-                placeholder="Search mobile accessories..."
+                placeholder="Search Technology & Gadgets Store..."
                 aria-label="Search products"
                 role="combobox"
                 aria-autocomplete="list"

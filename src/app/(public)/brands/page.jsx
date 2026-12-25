@@ -3,9 +3,9 @@ import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Mobile Accessory Brands",
+  title: "Technology & Gadgets Store Brands",
   description:
-    "Explore mobile accessory brands at UniTech, including Apple, Xiaomi, Baseus, Hoco, Oraimo, QCY and more.",
+    "Explore Technology & Gadgets Store brands at UniTech, including Apple, Xiaomi, Baseus, Hoco, Oraimo, QCY and more.",
   path: "/brands",
 });
 

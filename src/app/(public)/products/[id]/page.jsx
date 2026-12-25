@@ -112,11 +112,11 @@ const createProductSchema = (product, productId) => {
     "@context": "https://schema.org",
     "@type": "Product",
 
-    name: String(product.name || "Mobile Accessory"),
+    name: String(product.name || "Technology & Gadgets Store"),
 
     description: String(
       product.description ||
-        `${product.name || "Mobile accessory"} available at UniTech.`,
+        `${product.name || "Technology & Gadgets Store"} available at UniTech.`,
     ),
 
     url: productUrl,

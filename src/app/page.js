@@ -11,12 +11,12 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = {
   ...createPageMetadata({
-    title: "Mobile Accessories for Everyday Tech",
+    title: "Technology & Gadgets Store for Everyday Tech",
     description:
-      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+      "Shop Technology & Gadgets Store, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
     path: "/",
   }),
-  title: "UniTech | Mobile Accessories in Bangladesh",
+  title: "UniTech | Technology & Gadgets Store in Bangladesh",
 };
 
 const page = () => {

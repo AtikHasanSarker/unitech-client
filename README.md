@@ -1,10 +1,10 @@
 # UniTech
 
-### Mobile accessories, made easier to discover and shop.
+### Technology & Gadgets Store, made easier to discover and shop.
 
-UniTech is an online storefront for mobile accessories, created for people who want a simpler way to find the everyday tech essentials they need. It brings products from different categories and brands into one place, with clear product information and a straightforward path from browsing to ordering.
+UniTech is an online storefront for Technology & Gadgets Store, created for people who want a simpler way to find the everyday tech essentials they need. It brings products from different categories and brands into one place, with clear product information and a straightforward path from browsing to ordering.
 
-The experience is designed with students and the NSTU community in mind, while remaining useful to anyone shopping for mobile accessories.
+The experience is designed with students and the NSTU community in mind, while remaining useful to anyone shopping for Technology & Gadgets Store.
 
 **Live website:** [https://unitech24.vercel.app](https://unitech24.vercel.app)
 

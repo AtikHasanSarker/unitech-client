@@ -5,9 +5,9 @@ import ProductsPageClient from "./ProductsPageClient";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Shop Mobile Accessories and Tech",
+  title: "Shop Technology & Gadgets Store and Tech",
   description:
-    "Browse UniTech's collection of mobile accessories, chargers, audio gadgets and everyday tech, with student-friendly shopping in Noakhali, Bangladesh.",
+    "Browse UniTech's collection of Technology & Gadgets Store, chargers, audio gadgets and everyday tech, with student-friendly shopping in Noakhali, Bangladesh.",
   path: "/products",
 });
 

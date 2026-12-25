@@ -24,7 +24,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "About UniTech",
   description:
-    "Learn about UniTech, a student-focused mobile accessories store created for convenient shopping in Noakhali and the NSTU community.",
+    "Learn about UniTech, a student-focused Technology & Gadgets Store created for convenient shopping in Noakhali and the NSTU community.",
   path: "/about",
 });
 
@@ -33,7 +33,7 @@ const values = [
     icon: ShieldCheck,
     title: "Quality You Can Trust",
     description:
-      "We aim to make it easier to find reliable mobile accessories that meet your everyday needs.",
+      "We aim to make it easier to find reliable Technology & Gadgets Store that meet your everyday needs.",
     color: "bg-blue-50 text-blue-600",
   },
   {
@@ -60,7 +60,7 @@ const values = [
 ];
 
 const highlights = [
-  "A convenient place to explore mobile accessories",
+  "A convenient place to explore Technology & Gadgets Store",
   "A shopping experience designed for students",
   "Clear product and pricing information",
   "A simple ordering experience",
@@ -184,7 +184,7 @@ export default function AboutPage() {
 
               <p className="mt-2 text-sm leading-7 text-slate-600">
                 To build a trusted, student-friendly tech store that makes
-                quality mobile accessories more accessible, affordable, and
+                quality Technology & Gadgets Store more accessible, affordable, and
                 convenient for everyone.
               </p>
             </div>
@@ -211,7 +211,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-sm leading-8 text-slate-600 sm:text-base">
-              UniTech is a mobile accessories shopping platform designed with
+              UniTech is a Technology & Gadgets Store shopping platform designed with
               the needs of NSTU students in mind. Our goal is to make finding
               and ordering everyday tech essentials simpler and more convenient.
             </p>
@@ -262,7 +262,7 @@ export default function AboutPage() {
                 {[
                   {
                     icon: Smartphone,
-                    title: "Mobile Accessories",
+                    title: "Technology & Gadgets Store",
                   },
                   {
                     icon: Headphones,
@@ -381,7 +381,7 @@ export default function AboutPage() {
 
               <p className="mt-3 text-sm leading-7 text-slate-500">
                 Our focus is on creating a convenient, accessible, and
-                student-oriented way to shop for mobile accessories.
+                student-oriented way to shop for Technology & Gadgets Store.
               </p>
 
               <div className="mt-7 space-y-4">
@@ -442,7 +442,7 @@ export default function AboutPage() {
               </h3>
 
               <p className="mt-4 text-sm leading-8 text-slate-500 sm:text-base">
-                To make mobile accessories easier to discover and order by
+                To make Technology & Gadgets Store easier to discover and order by
                 offering a convenient shopping platform that considers the
                 everyday needs of NSTU students and other customers.
               </p>
@@ -462,7 +462,7 @@ export default function AboutPage() {
 
               <p className="mt-4 text-sm leading-8 text-slate-500 sm:text-base">
                 To develop UniTech into a trusted and convenient destination for
-                mobile accessories, building a better online shopping experience
+                Technology & Gadgets Store, building a better online shopping experience
                 around accessibility, useful products, and customer needs.
               </p>
 

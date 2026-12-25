@@ -16,11 +16,11 @@ export async function generateMetadata({ params }) {
   const productName =
     typeof product.name === "string" && product.name.trim()
       ? product.name.trim()
-      : "Mobile accessory";
+      : "Technology & Gadgets Store";
   const description =
     typeof product.description === "string" && product.description.trim()
       ? product.description
-      : `Shop ${productName} from UniTech, your source for mobile accessories and everyday tech in Noakhali, Bangladesh.`;
+      : `Shop ${productName} from UniTech, your source for Technology & Gadgets Store and everyday tech in Noakhali, Bangladesh.`;
   const image = Array.isArray(product.images) ? product.images[0] : undefined;
 
   return createPageMetadata({

@@ -63,7 +63,7 @@ export default function Newsletter() {
 
             <p className="mt-4 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">
               Subscribe to hear about new arrivals, special offers, and
-              mobile accessories worth checking out.
+              Technology & Gadgets Store worth checking out.
             </p>
           </div>
 

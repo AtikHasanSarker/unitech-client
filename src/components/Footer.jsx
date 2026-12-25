@@ -85,7 +85,7 @@ export default function Footer() {
             </Link>
 
             <p className="max-w-sm text-sm text-slate-300">
-              Your trusted destination for quality mobile accessories. Discover
+              Your trusted destination for quality Technology & Gadgets Store. Discover
               useful gadgets, explore great deals, and upgrade your everyday
               tech experience with UniTech.
             </p>

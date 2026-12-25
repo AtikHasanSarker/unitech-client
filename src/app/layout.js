@@ -16,14 +16,14 @@ const poppins = Poppins({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "UniTech | Mobile Accessories in Bangladesh",
+    default: "UniTech | Technology & Gadgets Store in Bangladesh",
     template: "%s | UniTech",
   },
   description:
-    "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+    "Shop Technology & Gadgets Store, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
   applicationName: "UniTech",
   keywords: [
-    "mobile accessories Bangladesh",
+    "Technology & Gadgets Store Bangladesh",
     "tech accessories Noakhali",
     "NSTU student deals",
     "chargers",
@@ -33,9 +33,9 @@ export const metadata = {
   creator: "UniTech",
   publisher: "UniTech",
   openGraph: {
-    title: "UniTech | Mobile Accessories in Bangladesh",
+    title: "UniTech | Technology & Gadgets Store in Bangladesh",
     description:
-      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+      "Shop Technology & Gadgets Store, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
     url: SITE_URL,
     siteName: "UniTech",
     locale: "en_BD",
@@ -44,9 +44,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "UniTech | Mobile Accessories in Bangladesh",
+    title: "UniTech | Technology & Gadgets Store in Bangladesh",
     description:
-      "Shop mobile accessories, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
+      "Shop Technology & Gadgets Store, audio gadgets, chargers and everyday tech at UniTech. Student-friendly products and convenient delivery in Noakhali, Bangladesh.",
     images: ["/images/banner1.png"],
   },
   robots: {
