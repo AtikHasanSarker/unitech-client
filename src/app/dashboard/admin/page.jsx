@@ -33,7 +33,7 @@ import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { getAdminStats } from "@/lib/api/admin";
 import { getAllOrders } from "@/lib/api/order";
-import { getProducts } from "@/lib/api/product";
+import { getAdminProducts } from "@/lib/api/product";
 import { useCart } from "@/components/cart/CartProvider";
 
 const overviewCards = [
@@ -242,7 +242,7 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getAdminStats(), getAllOrders(), getProducts({ page: 1, limit: 100 })])
+    Promise.all([getAdminStats(), getAllOrders(), getAdminProducts({ page: 1, limit: 100 })])
       .then(([statsResult, orderResult, productResult]) => {
         if (!active) return;
         if (statsResult?.success) setStats(statsResult.data);

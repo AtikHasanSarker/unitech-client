@@ -16,7 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { getCategories } from "@/lib/api/category";
-import { deleteProduct, getProducts } from "@/lib/api/product";
+import { deleteProduct, getAdminProducts } from "@/lib/api/product";
 import Image from "next/image";
 import ProductEditModal from "@/components/ui/ProductEditModal";
 
@@ -101,7 +101,7 @@ export default function AdminProductsPage() {
       setLoadError("");
 
       const [productResponse, categoryResponse] = await Promise.allSettled([
-        getProducts({ page: 1, limit: 100 }),
+        getAdminProducts({ page: 1, limit: 100 }),
         getCategories(),
       ]);
 

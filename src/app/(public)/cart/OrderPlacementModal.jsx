@@ -30,14 +30,12 @@ const DELIVERY_OPTIONS = [
     id: "campus",
     title: "NSTU Campus Delivery",
     description: "Delivery within NSTU campus",
-    fee: 0,
     estimatedTime: "1–2 days",
   },
   {
     id: "outside",
     title: "Outside Campus",
-    description: "Delivery outside NSTU campus",
-    fee: 60,
+    description: "Noakhali district ৳70 · Other districts ৳130",
     estimatedTime: "2–4 days",
   },
 ];
@@ -79,7 +77,14 @@ export default function OrderPlacementModal({
     [formData.district],
   );
 
-  const deliveryFee = selectedDelivery?.fee ?? 0;
+  const deliveryFee =
+    formData.deliveryOption === "campus"
+      ? 0
+      : formData.district
+        ? formData.district.trim().toLowerCase() === "noakhali"
+          ? 70
+          : 130
+        : null;
 
   /*
    * IMPORTANT:
@@ -101,7 +106,7 @@ export default function OrderPlacementModal({
    *
    * total = subtotal + deliveryFee
    */
-  const total = Math.max(0, subtotal + deliveryFee);
+  const total = Math.max(0, subtotal + (deliveryFee ?? 0));
 
   const itemCount = useMemo(
     () =>
@@ -226,7 +231,9 @@ export default function OrderPlacementModal({
           quantity: Number(item.quantity || 1),
         })),
 
-        shippingFee: deliveryFee,
+        deliveryOption: formData.deliveryOption,
+        district:
+          formData.deliveryOption === "outside" ? formData.district : "",
 
         paymentMethod: "Cash on Delivery",
 
@@ -688,7 +695,12 @@ export default function OrderPlacementModal({
                                 </p>
 
                                 <p className="text-sm font-bold text-blue-600">
-                                  {option.fee === 0 ? "Free" : `৳${option.fee}`}
+                                  {option.id === "campus"
+                                    ? "Free"
+                                    : formData.deliveryOption === "outside" &&
+                                        formData.district
+                                      ? `৳${deliveryFee}`
+                                      : "৳70–৳130"}
                                 </p>
                               </div>
 
@@ -944,7 +956,9 @@ export default function OrderPlacementModal({
                       <span className="font-medium text-slate-900">
                         {deliveryFee === 0
                           ? "Free"
-                          : `৳${deliveryFee.toLocaleString("en-BD")}`}
+                          : deliveryFee === null
+                            ? "Select district"
+                            : `৳${deliveryFee.toLocaleString("en-BD")}`}
                       </span>
                     </div>
 
@@ -956,7 +970,9 @@ export default function OrderPlacementModal({
                         </span>
 
                         <span className="text-2xl font-extrabold text-blue-600">
-                          ৳{total.toLocaleString("en-BD")}
+                          {deliveryFee === null
+                            ? "Select district"
+                            : `৳${total.toLocaleString("en-BD")}`}
                         </span>
                       </div>
                     </div>

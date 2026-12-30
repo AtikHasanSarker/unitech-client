@@ -1,7 +1,7 @@
 'use server'
 
 import { cacheLife, cacheTag, updateTag } from "next/cache";
-import { serverFetch, serverMutation } from "./core/server";
+import { protectedServerFetch, serverFetch, serverMutation } from "./core/server";
 import { requireAdmin } from "@/lib/session";
 
 const getProductsPath = (filters = {}) => {
@@ -17,6 +17,18 @@ const getProductsPath = (filters = {}) => {
 
 export const getProducts = async (filters = {}, options = {}) => {
     return serverFetch(getProductsPath(filters), options);
+};
+
+export const getAdminProducts = async (filters = {}) => {
+    await requireAdmin();
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(filters)) {
+        if (value !== undefined && value !== null && value !== "") {
+            query.set(key, String(value));
+        }
+    }
+    const suffix = query.size ? `?${query.toString()}` : "";
+    return protectedServerFetch(`products/admin${suffix}`);
 };
 
 const getCachedProductsData = async (filters) => {

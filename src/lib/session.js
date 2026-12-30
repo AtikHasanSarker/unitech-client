@@ -16,19 +16,26 @@ export const getUserToken = async () => {
   return result?.token || null;
 };
 
+export function isConfiguredAdmin(user) {
+  const allowedAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+
+  return Boolean(
+    user &&
+      allowedAdminEmail &&
+      user.role === "admin" &&
+      typeof user.email === "string" &&
+      user.email.trim().toLowerCase() === allowedAdminEmail,
+  );
+}
+
 export async function requireAdmin() {
   const user = await getUserSession();
-  const allowedAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 
   if (!user) {
     redirect("/dashboard/login");
   }
 
-  if (
-    !allowedAdminEmail ||
-    user.role !== "admin" ||
-    user.email?.trim().toLowerCase() !== allowedAdminEmail
-  ) {
+  if (!isConfiguredAdmin(user)) {
     redirect("/");
   }
 }

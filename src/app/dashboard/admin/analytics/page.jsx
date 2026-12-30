@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { getAllOrders } from "@/lib/api/order";
-import { getProducts } from "@/lib/api/product";
+import { getAdminProducts } from "@/lib/api/product";
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("en-BD", {
@@ -158,7 +158,7 @@ export default function AdminAnalyticsPage() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getAllOrders(), getProducts({ page: 1, limit: 100 })])
+    Promise.all([getAllOrders(), getAdminProducts({ page: 1, limit: 100 })])
       .then(([orderResult, productResult]) => {
         if (!active) return;
         if (orderResult?.success) setOrders(orderResult.data);
